@@ -51,14 +51,44 @@
           <span>PROJECT ARCHIVE / TYPE DESIGN</span>
           <a class="case-gallery__back" href="./index.html?view=works">← 返回作品区</a>
         </div>
-        <div class="case-gallery__filter" role="tablist" aria-label="其他设计分类" data-gallery-filter>
+        <div
+          class="case-gallery__filter"
+          role="tablist"
+          aria-label="其他设计分类"
+          data-gallery-filter
+          style="--gallery-tab-count: 5"
+        >
           <button
             class="case-gallery__tab is-active"
-            id="gallery-tab-type"
+            id="gallery-tab-web"
             type="button"
             role="tab"
             aria-selected="true"
+            aria-controls="gallery-panel-web"
+            data-gallery-tab="web"
+          >
+            网页设计
+          </button>
+          <button
+            class="case-gallery__tab"
+            id="gallery-tab-app"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="gallery-panel-app"
+            tabindex="-1"
+            data-gallery-tab="app"
+          >
+            APP设计
+          </button>
+          <button
+            class="case-gallery__tab"
+            id="gallery-tab-type"
+            type="button"
+            role="tab"
+            aria-selected="false"
             aria-controls="gallery-panel-type"
+            tabindex="-1"
             data-gallery-tab="type"
           >
             字体设计
@@ -77,38 +107,28 @@
           </button>
           <button
             class="case-gallery__tab"
-            id="gallery-tab-ui"
+            id="gallery-tab-other"
             type="button"
             role="tab"
             aria-selected="false"
-            aria-controls="gallery-panel-ui"
+            aria-controls="gallery-panel-other"
             tabindex="-1"
-            data-gallery-tab="ui"
+            data-gallery-tab="other"
           >
-            UI设计
-          </button>
-          <button
-            class="case-gallery__tab"
-            id="gallery-tab-app"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="gallery-panel-app"
-            tabindex="-1"
-            data-gallery-tab="app"
-          >
-            APP设计
+            其他
           </button>
           <span class="case-gallery__indicator" aria-hidden="true" data-gallery-indicator></span>
         </div>
         <div class="case-gallery__viewport" data-gallery-viewport>
           <div class="case-gallery__track" data-gallery-track>
             <section
-              class="case-gallery__panel is-active"
+              class="case-gallery__panel"
               id="gallery-panel-type"
               role="tabpanel"
               aria-labelledby="gallery-tab-type"
+              aria-hidden="true"
               data-gallery-panel="type"
+              data-gallery-order="3"
             >
               <div class="case-gallery__stack case-gallery__stack--grid">
           <figure class="case-gallery__figure">
@@ -505,6 +525,7 @@
               aria-labelledby="gallery-tab-poster"
               aria-hidden="true"
               data-gallery-panel="poster"
+              data-gallery-order="4"
             >
               <div
                 class="case-gallery__stack case-gallery__stack--three-up"
@@ -834,16 +855,16 @@
               </div>
             </section>
             <section
-              class="case-gallery__panel"
-              id="gallery-panel-ui"
+              class="case-gallery__panel is-active"
+              id="gallery-panel-web"
               role="tabpanel"
-              aria-labelledby="gallery-tab-ui"
-              aria-hidden="true"
-              data-gallery-panel="ui"
+              aria-labelledby="gallery-tab-web"
+              data-gallery-panel="web"
+              data-gallery-order="1"
             >
               <div class="case-gallery__empty">
-                <span>03 / UI DESIGN</span>
-                <p>UI 设计作品待添加</p>
+                <span>01 / WEB DESIGN</span>
+                <p>网页设计作品待添加</p>
               </div>
             </section>
             <section
@@ -853,10 +874,25 @@
               aria-labelledby="gallery-tab-app"
               aria-hidden="true"
               data-gallery-panel="app"
+              data-gallery-order="2"
             >
               <div class="case-gallery__empty">
-                <span>04 / APP DESIGN</span>
+                <span>02 / APP DESIGN</span>
                 <p>APP 设计作品待添加</p>
+              </div>
+            </section>
+            <section
+              class="case-gallery__panel"
+              id="gallery-panel-other"
+              role="tabpanel"
+              aria-labelledby="gallery-tab-other"
+              aria-hidden="true"
+              data-gallery-panel="other"
+              data-gallery-order="5"
+            >
+              <div class="case-gallery__empty">
+                <span>05 / OTHER</span>
+                <p>其他作品待添加</p>
               </div>
             </section>
           </div>
@@ -893,6 +929,19 @@
       <a href="#case-main">BACK TO TOP ↑</a>
     </footer>
 
+    <script>
+      (() => {
+        const track = document.querySelector("[data-gallery-track]");
+        if (!track) return;
+
+        [...track.querySelectorAll("[data-gallery-panel]")]
+          .sort(
+            (a, b) =>
+              Number(a.dataset.galleryOrder) - Number(b.dataset.galleryOrder),
+          )
+          .forEach((panel) => track.append(panel));
+      })();
+    </script>
     <script src="./target-cursor.js?v=20261120"></script>
     <script src="./case-study.js?v=20261124-gallery-tabs"></script>
   </body>
