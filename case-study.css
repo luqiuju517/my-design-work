@@ -916,6 +916,17 @@ img {
   gap: var(--case-gallery-gap);
 }
 
+.case-gallery__stack--web {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  gap: clamp(12px, 2vw, 32px);
+}
+
+.case-gallery__stack--web .case-gallery__figure {
+  margin: 0;
+}
+
 .case-gallery__stack--three-up {
   --case-gallery-gap: clamp(8px, 1vw, 16px);
   display: grid;
@@ -1400,6 +1411,11 @@ img {
   }
 
   .case-gallery__stack--pair {
+    width: auto;
+    margin-inline: var(--case-gutter);
+  }
+
+  .case-gallery__stack--web {
     width: auto;
     margin-inline: var(--case-gutter);
   }
